@@ -1,7 +1,7 @@
 DEPTH IMAGE REPUBLISHER - Quick Start for RPi5
 
-The Pi reads raw 16UC1 depth and publishes a JPEG-compressed grayscale image
-for RViz. This lossy visualization must not be used for depth measurements.
+The Pi reads raw 16UC1 depth and publishes a compressed grayscale or color
+image for RViz. This visualization must not be used for depth measurements.
 
 On the Pi, rebuild and source the workspace, then run:
   colcon build --packages-select oak_web_streamer
@@ -9,6 +9,16 @@ On the Pi, rebuild and source the workspace, then run:
   ros2 launch oak_web_streamer depth_republisher.launch.py
 
 If the driver is not running, use with_depth_republisher.launch.py instead.
+
+For the grayscale-to-rainbow depth palette:
+  ros2 launch oak_web_streamer depth_republisher.launch.py colorize:=true
+
+Set color_start_mm and color_end_mm to change the default 3000 mm transition
+center and 10000 mm pink endpoint, for example:
+  ros2 launch oak_web_streamer depth_republisher.launch.py colorize:=true color_start_mm:=2000 color_end_mm:=6000
+
+Invalid depth is rendered black, but JPEG may alter black pixels near edges.
+Add compression_format:=png for lossless, exact black pixels.
 
 On the laptop, install compressed_image_transport. In RViz add an Image display,
 select /oak/stereo/depth_gray/compressed, and set QoS to Best Effort, Keep Last,
