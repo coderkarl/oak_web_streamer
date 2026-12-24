@@ -1,0 +1,12 @@
+# OAK-D Low Latency Configuration
+# Reduces FPS and resolution to minimize streaming latency over WiFi
+# Use with: ros2 launch depthai_ros_driver_v3 driver.launch.py params_file:=path_to_this_file
+
+/oak:
+  ros__parameters:
+    rgb:
+      i_fps: 10.0  # Reduce from ~30 FPS to 10 FPS
+      i_width: 320  # Optional: reduce resolution
+      i_height: 180
+    stereo:
+      i_fps: 10.0

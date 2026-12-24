@@ -74,6 +74,34 @@ class StreamManager {
         this.statRgbFrames = document.getElementById('stat-rgb-frames');
         this.statDepthFrames = document.getElementById('stat-depth-frames');
         this.statConnection = document.getElementById('stat-connection');
+        
+        // Load config from server
+        this.loadConfig();
+    }
+
+    loadConfig() {
+        fetch('/api/config')
+            .then(response => response.json())
+            .then(config => {
+                console.log('Config loaded:', config);
+                // Initialize sliders and toggles with server values
+                this.rgbQualitySlider.value = config.rgb_quality || 75;
+                this.rgbQualityDisplay.textContent = this.rgbQualitySlider.value + '%';
+                
+                this.depthQualitySlider.value = config.depth_quality || 70;
+                this.depthQualityDisplay.textContent = this.depthQualitySlider.value + '%';
+                
+                this.enableRgbCheckbox.checked = config.enable_rgb !== false;
+                this.enableDepthCheckbox.checked = config.enable_depth === true;
+                
+                // Show/hide depth container based on config
+                if (config.enable_depth) {
+                    this.depthContainer.style.display = 'flex';
+                } else {
+                    this.depthContainer.style.display = 'none';
+                }
+            })
+            .catch(err => console.error('Failed to load config:', err));
     }
 
     setupEventListeners() {
