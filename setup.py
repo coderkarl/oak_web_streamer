@@ -34,6 +34,7 @@ setup(
     entry_points={
         'console_scripts': [
             'oak_web_streamer = oak_web_streamer.main:main',
+            'oak_web_streamer_ultra = oak_web_streamer.ultra_lowlatency:main',
         ],
     },
 )
