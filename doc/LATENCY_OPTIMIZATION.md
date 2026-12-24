@@ -28,6 +28,10 @@ The optimal solution is to **reduce the OAK-D camera FPS at the driver level** b
 ```yaml
 /oak:
   ros__parameters:
+    driver:
+      i_enable_ir: true
+      r_laser_dot_intensity: 0.5
+      r_floodlight_intensity: 0.5
     rgb:
       i_fps: 10.0  # Reduce from ~30 FPS to 10 FPS
       i_width: 320  # Optional: reduce resolution
@@ -63,6 +67,17 @@ ros2 launch oak_web_streamer lowlatency.launch.py
 ```bash
 ros2 launch oak_web_streamer lowlatency.launch.py rgb_quality:=50
 ```
+
+For the driver without the web streamer, use:
+
+```bash
+ros2 launch oak_web_streamer driver_lowlatency.launch.py
+```
+
+Both launch files use `config/oak_lowlatency.yaml`. The dot projector and
+floodlight intensities can be adjusted from `0.0` (off) to `1.0` (maximum).
+Dark-room illumination requires a camera with built-in IR emitters, such as an
+OAK-D Pro; depth quality still depends on the scene and range.
 
 #### 3. Implemented Frame Skipping (Bonus Feature)
 Even though not needed with 10 FPS driver, frame skipping is now fully implemented:

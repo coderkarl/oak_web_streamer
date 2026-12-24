@@ -4,9 +4,13 @@
 
 /oak:
   ros__parameters:
+    driver:
+      i_enable_ir: true
+      r_laser_dot_intensity: 0.5  # 0.0-1.0; requires an IR-equipped camera
+      r_floodlight_intensity: 0.5  # 0.0-1.0
     rgb:
       i_fps: 10.0  # Reduce from ~30 FPS to 10 FPS
-      i_width: 320  # Optional: reduce resolution
-      i_height: 180
+      i_width: 640  # Optional: reduce resolution
+      i_height: 360
     stereo:
       i_fps: 10.0
