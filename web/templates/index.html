@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAK-D FPV Streamer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 OAK-D FPV Camera</h1>
+            <div class="status-bar">
+                <span id="status" class="status-indicator">●</span>
+                <span id="fps-display">FPS: --</span>
+                <span id="latency-display">Latency: --ms</span>
+            </div>
+        </header>
+
+        <main class="video-container">
+            <div class="stream-box">
+                <div class="stream-label">RGB Camera</div>
+                <img id="rgb-stream" src="/stream/rgb" alt="RGB Stream">
+                <div class="stream-controls">
+                    <label for="rgb-quality">Quality:</label>
+                    <input type="range" id="rgb-quality" min="30" max="95" value="75">
+                    <span id="rgb-quality-display">75%</span>
+                </div>
+            </div>
+
+            <div class="stream-box" id="depth-container" style="display: none;">
+                <div class="stream-label">Depth Map</div>
+                <img id="depth-stream" src="/stream/depth" alt="Depth Stream">
+                <div class="stream-controls">
+                    <label for="depth-quality">Quality:</label>
+                    <input type="range" id="depth-quality" min="30" max="95" value="70">
+                    <span id="depth-quality-display">70%</span>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="panel">
+                <h2>Streams</h2>
+                <div class="toggle-group">
+                    <label>
+                        <input type="checkbox" id="enable-rgb" checked>
+                        RGB Camera
+                    </label>
+                    <label>
+                        <input type="checkbox" id="enable-depth">
+                        Depth Map
+                    </label>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label for="target-fps">Target FPS:</label>
+                    <select id="target-fps">
+                        <option value="10">10 FPS</option>
+                        <option value="15">15 FPS</option>
+                        <option value="20" selected>20 FPS</option>
+                        <option value="30">30 FPS</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Statistics</h2>
+                <div class="stats-display">
+                    <div class="stat-row">
+                        <span class="stat-label">RGB Frames:</span>
+                        <span id="stat-rgb-frames">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Depth Frames:</span>
+                        <span id="stat-depth-frames">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Connection:</span>
+                        <span id="stat-connection">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Info</h2>
+                <div class="info-text">
+                    <p>Live RGB and depth streams from OAK-D camera.</p>
+                    <p><strong>Low-latency MJPEG streaming over WiFi</strong></p>
+                    <p>Adjust quality to optimize for your network.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
