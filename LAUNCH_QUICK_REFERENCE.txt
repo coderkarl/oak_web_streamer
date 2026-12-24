@@ -1,0 +1,146 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║          OAK-D WEB STREAMER - LAUNCH FILES QUICK REFERENCE               ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+LAUNCH FILE COMMANDS
+════════════════════════════════════════════════════════════════════════════
+
+Default (Recommended - Home WiFi):
+  $ ros2 launch oak_web_streamer streamer.launch.py
+
+Low Bandwidth (Weak WiFi / Cellular):
+  $ ros2 launch oak_web_streamer streamer_lowbandwidth.launch.py
+
+High Quality (Fast WiFi / 5 GHz):
+  $ ros2 launch oak_web_streamer streamer_highquality.launch.py
+
+Dual Stream (RGB + Depth):
+  $ ros2 launch oak_web_streamer streamer_dualstream.launch.py
+
+PARAMETERS
+════════════════════════════════════════════════════════════════════════════
+
+Override any parameter on the command line:
+
+  $ ros2 launch oak_web_streamer streamer.launch.py PARAM:=VALUE
+
+Common overrides:
+  $ ros2 launch oak_web_streamer streamer.launch.py rgb_quality:=80
+  $ ros2 launch oak_web_streamer streamer.launch.py rgb_width:=480 rgb_height:=270
+  $ ros2 launch oak_web_streamer streamer.launch.py enable_depth:=true
+  $ ros2 launch oak_web_streamer streamer.launch.py web_port:=8080
+
+CONFIGURATION COMPARISON
+════════════════════════════════════════════════════════════════════════════
+
+                        Default       Low BW      High Quality  Dual Stream
+RGB Resolution          640×360       320×180     1280×720      640×360
+RGB Quality             75%           60%         85%           75%
+Depth Enabled           No            No          No            Yes
+Estimated Bandwidth     1.5-2 Mbps    0.8-1 Mbps  3-5 Mbps      2.5-3.5 Mbps
+Latency                 50-200ms      30-100ms    100-300ms     100-250ms
+CPU Usage (RPi5)        15-25%        8-15%       25-40%        20-30%
+FPS                     25-30         15-20       30            25-30
+
+CHOOSING THE RIGHT CONFIGURATION
+════════════════════════════════════════════════════════════════════════════
+
+Is your WiFi weak or on cellular?
+  → Use: streamer_lowbandwidth.launch.py
+
+Do you need depth information for navigation?
+  → Use: streamer_dualstream.launch.py
+
+Do you have fast 5 GHz WiFi with strong signal?
+  → Use: streamer_highquality.launch.py
+
+Is this your first time / standard home WiFi?
+  → Use: streamer.launch.py (DEFAULT - recommended)
+
+ACCESSING THE INTERFACE
+════════════════════════════════════════════════════════════════════════════
+
+After launching, open your browser to:
+  http://RPi_IP_ADDRESS:5000
+
+To find your RPi5's IP address:
+  $ hostname -I
+
+Or on the RPi5 itself:
+  $ ip addr show | grep inet
+
+TESTING & VERIFICATION
+════════════════════════════════════════════════════════════════════════════
+
+Check if launch file is found:
+  $ ros2 launch oak_web_streamer streamer.launch.py --show-args
+
+Dry run (see what would start):
+  $ ros2 launch oak_web_streamer streamer.launch.py --debug
+
+Actual run with verbose output:
+  $ ros2 launch oak_web_streamer streamer.launch.py
+
+PERFORMANCE TUNING
+════════════════════════════════════════════════════════════════════════════
+
+To reduce bandwidth:
+  - Lower quality: rgb_quality:=60
+  - Smaller resolution: rgb_width:=320 rgb_height:=180
+  - Disable depth: enable_depth:=false
+
+To reduce latency:
+  - Lower quality (faster encoding)
+  - Use 5 GHz WiFi (less interference)
+  - Reduce resolution
+
+To reduce CPU usage:
+  - Smaller resolution
+  - Lower quality
+  - Disable depth stream
+
+TROUBLESHOOTING
+════════════════════════════════════════════════════════════════════════════
+
+Launch file not found?
+  $ cd ~/mowpi_ws
+  $ colcon build --packages-select oak_web_streamer
+  $ source install/setup.bash
+
+Cannot access web interface?
+  - Check web_port: 5000 by default
+  - Verify network: RPi5 and client on same WiFi
+  - Check firewall: May need to allow port 5000
+
+Bandwidth too high?
+  - Use streamer_lowbandwidth.launch.py
+  - Or reduce quality: rgb_quality:=50
+
+Latency too high?
+  - Use lower quality (faster JPEG encoding)
+  - Reduce resolution
+  - Use 5 GHz WiFi
+
+CPU usage too high?
+  - Use smaller resolution
+  - Use lower quality
+  - Disable depth stream
+
+MORE INFORMATION
+════════════════════════════════════════════════════════════════════════════
+
+For detailed launch file documentation:
+  Read: doc/LAUNCH_FILES_GUIDE.md
+
+For quick start:
+  Read: doc/START_HERE.md
+
+For production deployment:
+  Read: doc/DEPLOYMENT_GUIDE.md
+
+For testing procedures:
+  Read: doc/TESTING_GUIDE.md
+
+═════════════════════════════════════════════════════════════════════════════
