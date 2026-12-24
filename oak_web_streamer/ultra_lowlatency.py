@@ -47,11 +47,18 @@ class UltraLowLatencyStreamer(Node):
         self.jpeg_params = [cv2.IMWRITE_JPEG_QUALITY, self.rgb_quality]
         
         # Subscribe with tiny queue (drop old frames aggressively)
+        from rclpy.qos import QoSProfile, QoSHistoryPolicy, QoSDurabilityPolicy, QoSReliabilityPolicy
+        qos = QoSProfile(
+            history=QoSHistoryPolicy.KEEP_LAST,
+            depth=1,
+            reliability=QoSReliabilityPolicy.BEST_EFFORT,
+            durability=QoSDurabilityPolicy.VOLATILE,
+        )
         self.create_subscription(
             Image,
             rgb_topic,
             self.callback,
-            qos_profile_depth=1  # Only keep latest frame!
+            qos_profile=qos
         )
         
         self.get_logger().info(f"Subscribed to {rgb_topic} with QoS depth=1 (drop old frames)")

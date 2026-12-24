@@ -5,10 +5,9 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument
+from launch.actions import IncludeLaunchDescription, DeclareLaunchArgument, ExecuteProcess
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
 
 
 def generate_launch_description():
@@ -42,16 +41,15 @@ def generate_launch_description():
         DeclareLaunchArgument('rgb_width', default_value='160'),
         DeclareLaunchArgument('rgb_height', default_value='90'),
         
-        Node(
-            package='oak_web_streamer',
-            executable='oak_web_streamer_ultra',
-            name='oak_web_streamer_ultra',
-            parameters=[
-                {'rgb_topic': '/oak/rgb/image_raw'},
-                {'web_port': web_port},
-                {'rgb_quality': rgb_quality},
-                {'rgb_width': rgb_width},
-                {'rgb_height': rgb_height},
+        ExecuteProcess(
+            cmd=[
+                'oak_web_streamer_ultra',
+                '--ros-args',
+                '-p', 'rgb_topic:=/oak/rgb/image_raw',
+                '-p', ['web_port:=', web_port],
+                '-p', ['rgb_quality:=', rgb_quality],
+                '-p', ['rgb_width:=', rgb_width],
+                '-p', ['rgb_height:=', rgb_height],
             ],
             output='screen',
         ),
