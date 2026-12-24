@@ -8,7 +8,8 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch.actions import DeclareLaunchArgument, ExecuteProcess
+from launch.actions import DeclareLaunchArgument
+from launch_ros.actions import Node
 
 
 def generate_launch_description():
@@ -40,24 +41,24 @@ def generate_launch_description():
         DeclareLaunchArgument('rgb_quality', default_value='40'),
         DeclareLaunchArgument('frame_skip', default_value='0'),
         
-        ExecuteProcess(
-            cmd=[
-                'oak_web_streamer',
-                '--ros-args',
-                '-p', 'rgb_topic:=/oak/rgb/image_raw',
-                '-p', 'depth_topic:=/oak/stereo/image_raw/compressedDepth',
-                '-p', 'web_host:=0.0.0.0',
-                '-p', ['web_port:=', web_port],
-                '-p', ['rgb_quality:=', rgb_quality],
-                '-p', 'depth_quality:=30',
-                '-p', 'rgb_width:=640',
-                '-p', 'rgb_height:=360',
-                '-p', 'depth_width:=160',
-                '-p', 'depth_height:=120',
-                '-p', 'enable_rgb:=true',
-                '-p', 'enable_depth:=true',
-                '-p', ['frame_skip:=', frame_skip],
-            ],
+        Node(
+            package='oak_web_streamer',
+            executable='oak_web_streamer',
+            parameters=[{
+                'rgb_topic': '/oak/rgb/image_raw',
+                'depth_topic': '/oak/stereo/image_raw/compressedDepth',
+                'web_host': '0.0.0.0',
+                'web_port': web_port,
+                'rgb_quality': rgb_quality,
+                'depth_quality': 30,
+                'rgb_width': 640,
+                'rgb_height': 360,
+                'depth_width': 160,
+                'depth_height': 120,
+                'enable_rgb': True,
+                'enable_depth': True,
+                'frame_skip': frame_skip,
+            }],
             output='screen',
         ),
     ])

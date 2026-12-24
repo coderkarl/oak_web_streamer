@@ -1,54 +1,21 @@
-================================================================================
 DEPTH IMAGE REPUBLISHER - Quick Start for RPi5
-================================================================================
 
-NEW FILES ADDED:
-  ✓ oak_web_streamer/depth_republisher.py     - Main republisher node
-  ✓ launch/depth_republisher.launch.py        - Launch just the republisher
-  ✓ launch/with_depth_republisher.launch.py   - OAK driver + republisher (recommended)
-  ✓ doc/DEPTH_REPUBLISHER.md                  - Full documentation
+The Pi reads raw 16UC1 depth and publishes a JPEG-compressed grayscale image
+for RViz. This lossy visualization must not be used for depth measurements.
 
-WHAT IT DOES:
-  Converts 16-bit depth → 8-bit grayscale
-  Reduces bandwidth by ~50%
-  Prevents RViz from starving robot operations on RPi5
+On the Pi, rebuild and source the workspace, then run:
+  colcon build --packages-select oak_web_streamer
+  source install/setup.bash
+  ros2 launch oak_web_streamer depth_republisher.launch.py
 
-ON THE RPi5:
-  1. Push this code and rebuild:
-     colcon build --packages-select oak_web_streamer
+If the driver is not running, use with_depth_republisher.launch.py instead.
 
-  2. Run with OAK driver (recommended):
-     ros2 launch oak_web_streamer with_depth_republisher.launch.py
+On the laptop, install compressed_image_transport. In RViz add an Image display,
+select /oak/stereo/depth_gray/compressed, and set QoS to Best Effort, Keep Last,
+depth 1, and Volatile.
 
-  3. Or run just the republisher if OAK driver is already running:
-     ros2 run oak_web_streamer depth_republisher
+Check the output:
+  ros2 topic info /oak/stereo/depth_gray/compressed -v
+  ros2 topic hz /oak/stereo/depth_gray/compressed
 
-ON YOUR LAPTOP (RViz):
-  1. Add a new Image display
-  2. Topic: /oak/stereo/depth_gray
-  3. Set QoS for low bandwidth:
-     - Reliability: Best Effort
-     - History: Keep Last
-     - Depth: 1
-     - Durability: Volatile
-
-TESTING:
-  # Check if depth frames are being republished
-  ros2 topic hz /oak/stereo/depth_gray
-
-  # View the depth image at ~1 Hz (non-blocking)
-  ros2 run image_view image_view image:=/oak/stereo/depth_gray &
-
-  # Monitor performance on RPi5 while RViz is viewing
-  top -b | grep depth_republisher
-
-EXPECTED RESULTS:
-  - CPU: 5-8% (median filter + normalization)
-  - Bandwidth: ~50% less than 16-bit depth
-  - Latency: <50ms (with Best Effort QoS)
-  - Robot operations should not be starved anymore
-
-If RViz still starves robot performance:
-  → Problem is RViz QoS settings, not the republisher
-  → Verify RViz is using Best Effort + depth=1 for ALL displays
-================================================================================
+See doc/DEPTH_REPUBLISHER.md for configuration and troubleshooting.

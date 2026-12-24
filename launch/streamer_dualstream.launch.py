@@ -3,7 +3,7 @@
 # Launch with: ros2 launch oak_web_streamer streamer_dualstream.launch.py
 
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess
+from launch_ros.actions import Node
 from launch.substitutions import LaunchConfiguration
 from launch.actions import DeclareLaunchArgument
 
@@ -35,23 +35,23 @@ def generate_launch_description():
         DeclareLaunchArgument('depth_height', default_value='240'),
         DeclareLaunchArgument('enable_rgb', default_value='true'),
         DeclareLaunchArgument('enable_depth', default_value='true'),
-        ExecuteProcess(
-            cmd=[
-                'oak_web_streamer',
-                '--ros-args',
-                '-p', ['rgb_topic:=', rgb_topic],
-                '-p', ['depth_topic:=', depth_topic],
-                '-p', ['web_host:=', web_host],
-                '-p', ['web_port:=', web_port],
-                '-p', ['rgb_quality:=', rgb_quality],
-                '-p', ['depth_quality:=', depth_quality],
-                '-p', ['rgb_width:=', rgb_width],
-                '-p', ['rgb_height:=', rgb_height],
-                '-p', ['depth_width:=', depth_width],
-                '-p', ['depth_height:=', depth_height],
-                '-p', ['enable_rgb:=', enable_rgb],
-                '-p', ['enable_depth:=', enable_depth],
-            ],
+        Node(
+            package='oak_web_streamer',
+            executable='oak_web_streamer',
+            parameters=[{
+                'rgb_topic': rgb_topic,
+                'depth_topic': depth_topic,
+                'web_host': web_host,
+                'web_port': web_port,
+                'rgb_quality': rgb_quality,
+                'depth_quality': depth_quality,
+                'rgb_width': rgb_width,
+                'rgb_height': rgb_height,
+                'depth_width': depth_width,
+                'depth_height': depth_height,
+                'enable_rgb': enable_rgb,
+                'enable_depth': enable_depth,
+            }],
             output='screen',
         ),
     ])
